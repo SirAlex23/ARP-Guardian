@@ -34,7 +34,7 @@ pip install scapy colorama
 ### 2. Uso del sistema
 Es imprescindible ejecutar la terminal como administrador para permitir el acceso a nivel de red
 
-**PASO A** 
+PASO A
 Obtener la MAC del router:
 `python toolbox.py`
 
