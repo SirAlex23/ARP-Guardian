@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARP-Guardian | SirAlex23</title>
+    <style>
+      :root {
+        --primary-orange: #d35400; /* Naranja más serio */
+        --dark-bg: #0d1117;
+        --card-bg: #161b22;
+        --text-gray: #e6edf3;
+        --border: #30363d;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+          Arial, sans-serif;
+        background-color: var(--dark-bg);
+        color: white;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Franja naranja acortada */
+      header {
+        background-color: var(--primary-orange);
+        padding: 1rem 0;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 2rem auto;
+        display: grid;
+        grid-template-columns: 1fr 300px; /* Layout con barra lateral */
+        gap: 2rem;
+        padding: 0 1rem;
+      }
+
+      .main-content {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 2rem;
+      }
+
+      /* Barra Lateral */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .side-card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1.5rem;
+      }
+
+      .btn {
+        display: block;
+        text-align: center;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.9rem;
+        transition: 0.3s;
+      }
+
+      .btn-github {
+        background: #24292f;
+        color: white;
+        border: 1px solid #444;
+      }
+      .btn-zip {
+        background: var(--primary-orange);
+        color: white;
+      }
+      .btn-readme {
+        background: transparent;
+        color: var(--text-gray);
+        border: 1px solid var(--border);
+      }
+      .btn:hover {
+        opacity: 0.8;
+      }
+
+      .status-badge {
+        background: rgba(211, 84, 0, 0.15);
+        color: var(--primary-orange);
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        border: 1px solid var(--primary-orange);
+        font-weight: bold;
+      }
+
+      .tech-stack {
+        margin: 1rem 0;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .tech-stack span {
+        background: #21262d;
+        padding: 2px 10px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        border: 1px solid var(--border);
+      }
+
+      .demo-img {
+        width: 100%;
+        border-radius: 6px;
+        border: 1px solid #444;
+        margin-top: 1rem;
+      }
+
+      .label {
+        font-family: monospace;
+        color: var(--primary-orange);
+        font-size: 1.1rem;
+        margin-top: 1.5rem;
+        display: block;
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: 1.5rem;
+      }
+      h3 {
+        color: var(--primary-orange);
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+      }
+      p {
+        color: var(--text-gray);
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 850px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 style="margin: 0; font-size: 1.8rem">🛡️ ARP-Guardian</h1>
+    </header>
+
+    <div class="container">
+      <div class="main-content">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div class="tech-stack">
+            <span>Python 3</span> <span>Scapy</span> <span>Redes</span>
+            <span>Ciberseguridad</span>
+            <span class="status-badge">ESTADO: OPERATIVO</span>
+          </div>
+        </div>
+
+        <div>
+          <h2>Monitor de Seguridad Local</h2>
+        </div>
+
+        <h3>¿Cómo funciona?</h3>
+        <p>
+          El sistema memoriza la dirección MAC física del router para establecer
+          una identidad de confianza. Si un atacante intenta realizar un
+          envenenamiento de tablas ARP para interceptar el tráfico, el programa
+          detecta el cambio de MAC, bloquea la sesión visualmente y registra el
+          incidente para análisis forense.
+        </p>
+
+        <h3>Instrucciones de uso</h3>
+
+        <p>
+          Para utilizar esta herramienta, el usuario debe seguir dos fases
+          críticas de seguridad:
+          <br /><br />
+          <strong>1. Identificación:</strong> Se debe ejecutar
+          <code>toolbox.py</code> introduciendo la IP del router para capturar
+          su dirección MAC legítima. Esto genera una "huella digital" de
+          confianza en el sistema. <br /><br />
+          <b>2. Protección:</b> Al iniciar <code>guardian.py</code>, el software
+          analiza cada paquete ARP entrante. Si detecta que la dirección MAC del
+          router ha cambiado (señal de un ataque Man-in-the-Middle), el programa
+          activa una alerta roja inmediata y registra el evento en el log de
+          seguridad.
+        </p>
+
+        <span class="label">> STEP 1: ESCANEO E IDENTIFICACIÓN</span>
+        <img src="Guardian1.gif" alt="Paso 1" class="demo-img" />
+        <span class="label">> STEP 2: PROTECCIÓN ACTIVA</span>
+        <img src="Guardian2.gif" alt="Paso 2" class="demo-img" />
+      </div>
+
+      <div class="sidebar">
+        <div class="side-card">
+          <h3 style="color: white; margin-top: 0">Recursos</h3>
+          <a
+            href="https://github.com/siralex23/ARP-Guardian"
+            class="btn btn-github"
+            >Ver en GitHub</a
+          >
+          <a
+            href="https://github.com/siralex23/ARP-Guardian/archive/refs/heads/main.zip"
+            class="btn btn-zip"
+            >Descargar ZIP</a
+          >
+          <a
+            href="https://github.com/siralex23/ARP-Guardian/blob/main/README.md"
+            class="btn btn-readme"
+            >Leer README.md</a
+          >
+        </div>
+
+        <div class="side-card">
+          <h3 style="color: var(--primary-orange); margin-top: 0">Autor</h3>
+          <p style="margin: 0">Alejandro Crespo Correa</p>
+          <p style="font-size: 1rem">Estudiante de Ciberseguridad</p>
+          <hr
+            border="0"
+            style="border-top: 1px solid var(--border); margin: 10px 0"
+          />
+          <a
+            href="https://www.linkedin.com/in/alejandro-crespo-574958388"
+            style="font-size: 1rem; color: var(--primary-orange)"
+            >LinkedIn Profile</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <footer
+      style="
+        text-align: center;
+        padding: 2rem;
+        color: var(--text-gray);
+        font-size: 0.8rem;
+      "
+    >
+      © 2026 SirAlex23 - Proyectos de Ciberseguridad
+    </footer>
+  </body>
+</html>
